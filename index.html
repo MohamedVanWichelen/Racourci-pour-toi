@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Racourci pour toi</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0F2F65, #07265C);
+  color: white;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.container {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background: rgba(230,135,216,0.2);
+}
+
+.key {
+  font-size: 20px;
+  color: #E687D8;
+}
+
+.category {
+  font-size: 12px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Raccourcis ZBrush</h1>
+  <input type="text" id="search" placeholder="Rechercher...">
+</header>
+
+<div class="container" id="list"></div>
+
+<script>
+const shortcuts = [
+  // Navigation
+  { key: "F", action: "Focus sur l'objet", category: "Navigation" },
+  { key: "Alt + Click", action: "Rotation caméra", category: "Navigation" },
+  { key: "Alt + Drag vide", action: "Déplacer caméra", category: "Navigation" },
+  { key: "Ctrl + Right Click", action: "Zoom", category: "Navigation" },
+
+  // Général
+  { key: "Ctrl + Z", action: "Annuler", category: "Général" },
+  { key: "Ctrl + Shift + Z", action: "Rétablir", category: "Général" },
+  { key: "Ctrl + N", action: "Nouveau document", category: "Général" },
+  { key: "Ctrl + S", action: "Sauvegarder", category: "Général" },
+
+  // UI Modes
+  { key: "Q", action: "Draw mode", category: "UI" },
+  { key: "W", action: "Move mode", category: "UI" },
+  { key: "E", action: "Scale mode", category: "UI" },
+  { key: "R", action: "Rotate mode", category: "UI" },
+
+  // Sculpt
+  { key: "Shift", action: "Smooth", category: "Sculpt" },
+  { key: "Alt", action: "Inverser brush", category: "Sculpt" },
+  { key: "Space", action: "Menu rapide brush", category: "Sculpt" },
+
+  // Brush
+  { key: "B", action: "Ouvrir menu Brush", category: "Brush" },
+  { key: "S", action: "Taille du brush", category: "Brush" },
+  { key: "U", action: "Intensité brush", category: "Brush" },
+
+  // Mask
+  { key: "Ctrl", action: "Masquer", category: "Mask" },
+  { key: "Ctrl + Drag vide", action: "Enlever masque", category: "Mask" },
+  { key: "Ctrl + Click", action: "Inverser masque", category: "Mask" },
+
+  // Subtool
+  { key: "N", action: "Masquer/afficher autres SubTools", category: "Subtool" },
+  { key: "Shift + Click œil", action: "Solo Subtool", category: "Subtool" },
+
+  // Polygroup
+  { key: "Ctrl + W", action: "Créer Polygroup", category: "Polygroup" },
+
+  // Dynamesh
+  { key: "Ctrl + Drag", action: "Re-Dynamesh", category: "Dynamesh" },
+
+  // Symmetry
+  { key: "X", action: "Activer symétrie", category: "Symmetry" }
+];
+
+const list = document.getElementById("list");
+const search = document.getElementById("search");
+
+function display(data) {
+  list.innerHTML = "";
+  data.forEach(s => {
+    list.innerHTML += `
+      <div class="card">
+        <div class="key">${s.key}</div>
+        <div>${s.action}</div>
+        <div class="category">${s.category}</div>
+      </div>
+    `;
+  });
+}
+
+search.addEventListener("input", () => {
+  const value = search.value.toLowerCase();
+  const filtered = shortcuts.filter(s =>
+    s.key.toLowerCase().includes(value) ||
+    s.action.toLowerCase().includes(value)
+  );
+  display(filtered);
+});
+
+display(shortcuts);
+</script>
+
+</body>
+</html>
